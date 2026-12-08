@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101827">
+  <title>TIC | Report Submission</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-mark">T</span><span>TIC <small>REPORT PORTAL</small></span></a>
+    <button class="admin-toggle" id="adminToggle" type="button">Mam / Admin</button>
+  </header>
+
+  <main class="shell">
+    <section class="intro">
+      <div class="eyebrow"><span class="pulse"></span> STUDENT SUBMISSION</div>
+      <h1>One upload.<br><span>All organised.</span></h1>
+      <p>Submit your project report securely. Your file will be saved to the connected TIC Google Drive folder.</p>
+      <div class="chips"><span>PDF</span><span>DOCX</span><span>ZIP</span><span>Up to 50 MB*</span></div>
+    </section>
+
+    <section class="panel" id="submissionPanel">
+      <div class="panel-heading">
+        <div><span class="step">01 / DETAILS</span><h2>Student information</h2></div>
+        <span class="lock">TIC</span>
+      </div>
+      <form id="uploadForm">
+        <label for="studentName">Full name <b>*</b></label>
+        <input id="studentName" name="studentName" autocomplete="name" placeholder="Enter your full name" maxlength="100" required>
+        <label for="regNo">Registration number <b>*</b></label>
+        <input id="regNo" name="regNo" placeholder="Enter your registration number" maxlength="40" required>
+        <label>Project report <b>*</b></label>
+        <label class="dropzone" id="dropzone" for="fileInput">
+          <input id="fileInput" type="file" accept=".pdf,.docx,.zip,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,application/zip" required>
+          <span class="upload-icon">↑</span>
+          <strong id="fileLabel">Choose a file or drag it here</strong>
+          <small>PDF, DOCX or ZIP · Maximum 50 MB</small>
+        </label>
+        <div class="file-meta" id="fileMeta" hidden></div>
+        <button class="primary" id="submitBtn" type="submit">Submit report <span>↗</span></button>
+        <p class="fineprint">Please verify your details before submitting. Each submission is saved separately.</p>
+      </form>
+      <div class="status" id="status" role="status" aria-live="polite" hidden></div>
+    </section>
+
+    <section class="admin-panel" id="adminPanel" hidden>
+      <div class="panel-heading">
+        <div><span class="step">ADMIN / DRIVE</span><h2>Connect destination</h2></div>
+        <span class="lock">Mam</span>
+      </div>
+      <p class="admin-copy">Paste the deployed Google Apps Script Web App URL. The script runs under mam’s Google account and saves files to her Drive.</p>
+      <label for="scriptUrl">Apps Script Web App URL</label>
+      <input id="scriptUrl" type="url" placeholder="https://script.google.com/macros/s/.../exec">
+      <button class="primary" id="saveUrl" type="button">Save connection</button>
+      <button class="secondary" id="testDrive" type="button">Create / check this month’s folder</button>
+      <p class="fineprint">The URL is saved in this browser only. For a permanent shared admin setup, configure it on mam’s device. Do not publish any secret key in the frontend.</p>
+      <div class="status" id="adminStatus" role="status" aria-live="polite" hidden></div>
+    </section>
+
+    <footer><span>© TIC · Project Report Collection</span><span>Made for smoother submissions</span></footer>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
